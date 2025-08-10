@@ -1,0 +1,15 @@
+node_modules/
+server.pid
+*.log
+*.log.*
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+/dist/
+/build/
+.vscode/
+.idea/
+*.swp
+*.swo

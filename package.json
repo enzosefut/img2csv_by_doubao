@@ -1,0 +1,20 @@
+{
+  "name": "doubao-vision-table-extractor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Web app to extract table data from images using Doubao Vision API and save to CSV.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.7",
+    "cors": "^2.8.5",
+    "csv-parse": "^5.6.0",
+    "csv-stringify": "^6.5.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>表格识别 - 豆包视觉</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>表格识别 - 豆包视觉</h1>
+      <p>一次性选择多张图片，系统将逐张识别并汇总为CSV。</p>
+    </header>
+
+    <section class="upload">
+      <div class="dropzone" id="dropzone">
+        <label for="fileInput">选择图片文件</label>
+        <input type="file" id="fileInput" accept="image/*" multiple />
+        <p>拖拽图片到此或点击选择</p>
+      </div>
+
+      <div class="path-row-with-button">
+        <div class="path-row">
+          <label for="csvDir">CSV保存文件夹路径（可选）：</label>
+          <div class="input-with-button">
+            <input id="csvDir" type="text" placeholder="点击右侧“选择文件夹”进行选择，或手动输入路径" />
+            <button id="browseBtn" class="btn-browse">选择文件夹</button>
+          </div>
+          <div class="hint">若不填写，将保存到默认目录。</div>
+        </div>
+      </div>
+
+      <button id="startBtn">开始识别</button>
+    </section>
+
+    <section class="progress">
+      <h2>进度</h2>
+      <div id="progressText">等待开始...</div>
+      <div class="progress-bar">
+        <div id="progressBarInner" class="progress-inner"></div>
+      </div>
+      <ul id="resultList" class="result-list"></ul>
+    </section>
+
+    <section class="summary" id="summary" style="display:none;">
+      <h2>汇总</h2>
+      <div>CSV 文件已保存：<span id="csvPath"></span></div>
+      <div>保存目录：<span id="csvDirShown"></span></div>
+    </section>
+
+    <!-- Directory Picker Modal -->
+    <div id="dirModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>选择保存文件夹</h3>
+          <button class="close" id="closeDirModal">×</button>
+        </div>
+        <div class="directory-picker">
+          <div class="current-path" id="currentPath">/</div>
+          <div class="directory-nav">
+            <button id="goRoot" class="nav-button">根目录</button>
+            <button id="goParent" class="nav-button">上一级</button>
+          </div>
+          <div id="directoryList" class="directory-list"></div>
+        </div>
+        <div class="modal-actions">
+          <button id="cancelDir" class="btn-secondary">取消</button>
+          <button id="confirmDir" class="">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completion Modal -->
+    <div id="doneModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>处理完成</h3>
+          <button class="close" id="closeDoneModal">×</button>
+        </div>
+        <div>
+          <p id="doneMsg">全部任务已完成！</p>
+          <p>CSV 文件已保存于：<span id="doneCsvPath"></span></p>
+        </div>
+        <div class="modal-actions">
+          <button id="ackDone" class="">好的</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
