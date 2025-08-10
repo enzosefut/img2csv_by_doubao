@@ -1,7 +1,7 @@
 =======
-# 表格识别 - 豆包视觉（Doubao Vision Table Extractor）
+# Img2csv_by_doubao
 
-基于豆包视觉模型（火山方舟 ARK）的本地 Web 应用：批量上传图片，逐张识别表格，并合并导出为 CSV 文件。
+基于豆包视觉模型的本地 Web 应用：批量上传图片，逐张识别表格，并合并导出为 CSV 文件。
 
 ## 功能特性
 
