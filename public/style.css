@@ -1,10 +1,17 @@
 :root {
-  --bg: #0b1220;
-  --card: #141b2d;
-  --text: #e6e8f0;
-  --muted: #96a0b5;
-  --primary: #5b8cff;
+  --bg-gradient: linear-gradient(180deg, rgba(19, 31, 49, 1) 0%, rgba(11, 19, 32, 1) 100%);
+  --card: #131F31;
+  --text: #FFFFFF;
+  --muted: rgba(255, 255, 255, 0.4);
+  --primary: #0081FF;
   --accent: #20c997;
+  --title-gradient: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(169, 194, 255, 1) 100%);
+  --subtitle-color: #B4D1FF;
+  --input-bg: rgba(34, 44, 70, 0.39);
+  --input-border: rgba(255, 255, 255, 0.12);
+  --dropzone-bg: rgba(34, 44, 70, 0.4);
+  --dropzone-border: rgba(255, 255, 255, 0.1);
+  --card-border: rgba(255, 255, 255, 0.16);
 }
 
 * {
@@ -13,47 +20,211 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
-  background: var(--bg);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+  background: var(--bg-gradient);
   color: var(--text);
+  min-height: 100vh;
 }
 
 .container {
-  max-width: 960px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 120px 130px;
+  display: grid;
+  grid-template-columns: 1fr 630px;
+  gap: 50px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 平板适配 */
+@media (max-width: 1024px) {
+  .container {
+    padding: 60px 40px;
+    grid-template-columns: 1fr 500px;
+    gap: 30px;
+  }
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .container {
+    padding: 30px 20px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .right-panel {
+    gap: 20px;
+  }
+}
+
+/* 小屏手机适配 */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 15px;
+  }
+}
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 100%;
+  align-self: stretch;
+  padding-top: 180px;
 }
 
 header h1 {
-  margin: 0 0 8px;
+  margin: 0 0 20px;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 62px;
+  height: 62px;
+  background: var(--title-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-stroke: 0.5px rgba(255, 255, 255, 0.3);
+}
+
+/* Header响应式调整 */
+@media (max-width: 1024px) {
+  header {
+    padding-top: 120px;
+  }
+  
+  header h1 {
+    font-size: 48px;
+    line-height: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding-top: 60px;
+    justify-content: center;
+    text-align: center;
+  }
+  
+  header h1 {
+    font-size: 36px;
+    line-height: 40px;
+    height: 40px;
+    margin-bottom: 15px;
+  }
+  
+  header p {
+    font-size: 18px;
+    line-height: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding-top: 40px;
+  }
+  
+  header h1 {
+    font-size: 28px;
+    line-height: 32px;
+    height: 32px;
+    margin-bottom: 12px;
+  }
+  
+  header p {
+    font-size: 16px;
+    line-height: 20px;
+    height: 20px;
+  }
 }
 
 header p {
-  margin: 0 0 16px;
-  color: var(--muted);
+  margin: 0;
+  color: var(--subtitle-color);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 26px;
+  height: 26px;
+}
+
+.main-card {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.progress-card {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 卡片响应式调整 */
+@media (max-width: 768px) {
+  .main-card,
+  .progress-card {
+    padding: 20px;
+    border-radius: 15px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-card,
+  .progress-card {
+    padding: 15px;
+    border-radius: 12px;
+    gap: 15px;
+  }
 }
 
 .upload, .progress, .summary {
-  background: var(--card);
-  padding: 16px 20px;
-  border-radius: 12px;
-  margin-bottom: 16px;
-  border: 1px solid #1f2742;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 0;
+  border: none;
 }
 
 label {
   display: block;
   margin-bottom: 8px;
-  color: var(--muted);
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .dropzone {
-  border: 2px dashed #2b3a64;
-  border-radius: 12px;
-  padding: 20px;
+  border: 2px dashed var(--dropzone-border);
+  border-radius: 10px;
+  padding: 56px 20px;
   text-align: center;
-  margin-top: 12px;
+  margin-bottom: 20px;
   position: relative;
+  background: var(--dropzone-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
 .dropzone input[type=file] {
@@ -66,23 +237,98 @@ label {
 .dropzone p {
   margin: 0;
   color: var(--muted);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.dropzone label {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.upload-icon {
+  width: 40px;
+  height: 40px;
+  opacity: 0.4;
+  margin-bottom: 16px;
 }
 
 .path-row {
-  margin-top: 12px;
+  margin-bottom: 20px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .path-row input {
   width: 100%;
-  height: 38px;
-  border-radius: 8px;
-  border: 1px solid #243055;
-  background: #0e1628;
-  color: #e6e8f0;
-  padding: 0 10px;
+  height: 53px;
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text);
+  padding: 0 20px;
+  font-size: 16px;
+}
+
+/* 输入框和表单元素响应式调整 */
+@media (max-width: 768px) {
+  .path-row input {
+    display: none;
+  }
+  
+  .input-with-button {
+    justify-content: center;
+  }
+  
+  .btn-browse {
+    width: 100%;
+    max-width: 200px;
+  }
+  
+  .dropzone {
+    padding: 40px 20px;
+  }
+  
+  .dropzone label {
+    font-size: 18px;
+  }
+  
+  .dropzone p {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .path-row input {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  
+  .dropzone {
+    padding: 30px 15px;
+  }
+  
+  .dropzone label {
+    font-size: 16px;
+  }
+  
+  .dropzone p {
+    font-size: 16px;
+  }
+  
+  .upload-icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 12px;
+  }
+  
+  label {
+    font-size: 18px;
+  }
 }
 
 .path-row input:focus {
@@ -91,24 +337,91 @@ label {
 }
 
 .hint {
-  font-size: 12px;
-  color: #96a0b5;
+  font-size: 16px;
+  color: var(--muted);
+  margin-top: 8px;
 }
 
 button {
-  margin-top: 12px;
-  background: linear-gradient(135deg, var(--primary), #7da6ff);
+  background: var(--primary);
   border: none;
-  color: #fff;
-  padding: 10px 16px;
+  color: var(--text);
+  padding: 15px 24px;
   border-radius: 10px;
   cursor: pointer;
   font-weight: 600;
+  font-size: 20px;
+  margin: 0;
+}
+
+#startBtn {
+  width: 100%;
+  height: 53px;
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+/* 按钮响应式调整 */
+@media (max-width: 768px) {
+  button {
+    padding: 12px 20px;
+    font-size: 18px;
+  }
+  
+  #startBtn {
+    height: 48px;
+    font-size: 18px;
+  }
+  
+  .btn-browse {
+    height: 48px !important;
+    padding: 0 20px !important;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  button {
+    padding: 10px 16px;
+    font-size: 16px;
+  }
+  
+  #startBtn {
+    height: 44px;
+    font-size: 16px;
+  }
+  
+  .btn-browse {
+    height: 44px !important;
+    padding: 0 16px !important;
+    font-size: 16px;
+    min-width: 80px !important;
+  }
 }
 
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.upload-hint {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.upload-hint p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.progress h2 {
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
 }
 
 .progress-bar {
@@ -173,6 +486,52 @@ button:disabled {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+
+/* 模态框响应式调整 */
+@media (max-width: 768px) {
+  .modal-content {
+    margin: 10% auto;
+    padding: 16px;
+    width: 95%;
+    max-height: 85vh;
+    border-radius: 10px;
+  }
+  
+  .modal-header h3 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    margin: 15% auto;
+    padding: 12px;
+    width: 98%;
+    max-height: 90vh;
+    border-radius: 8px;
+  }
+  
+  .modal-header {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+  
+  .modal-header h3 {
+    font-size: 16px;
+  }
+  
+  .modal-actions {
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 8px;
+  }
+  
+  .modal-actions button {
+    min-width: 60px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
 }
 
 .modal-header {
@@ -331,11 +690,12 @@ button:disabled {
 
 .btn-browse {
   margin: 0;
-  height: 38px;
-  padding: 0 16px;
+  height: 53px;
+  padding: 0 40px;
   white-space: nowrap;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 120px;
 }

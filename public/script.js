@@ -178,6 +178,11 @@ startBtn.addEventListener('click', async () => {
   }
   startBtn.disabled = true;
   summary.style.display = 'none';
+  
+  // 显示进度相关元素
+  progressText.style.display = 'block';
+  document.querySelector('.progress-bar').style.display = 'block';
+  
   progress(0, selectedFiles.length);
   progressText.textContent = '开始上传并识别...';
 
